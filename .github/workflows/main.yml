@@ -1,7 +1,5 @@
 name: Deploy App
-on:
-  push:
-    branches: [main]
+on: workflow_dispatch
 
 permissions: 
   contents: read
@@ -14,20 +12,27 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4.4.0 
+        uses: actions/checkout@v4
 
       - name: Setup Node.js environment
-        uses: actions/setup-node@v6.5.0
+        uses: actions/setup-node@v4
+        with: 
+          node-version: '24.18.0'
 
-      - name: Installing Depandancies
+      - name: Install dependencies
         run: npm install
 
+      - name: Build project
+        run: npm run build
+
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6.0.0
+        uses: actions/configure-pages@v4
 
       - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v5.0.0
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist 
 
       - name: Deploy GitHub Pages site
-        uses: actions/deploy-pages@v3.0.2-node.24
+        uses: actions/deploy-pages@v4
   
